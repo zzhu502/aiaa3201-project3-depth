@@ -1,0 +1,122 @@
+[
+  {
+    "id": 922,
+    "scene": "bedroom_0029",
+    "rgb_sha256": "c27a15dc8231f0b317a8ce25a11774ea22a11667383f0cd72e77397cdab3bfc7"
+  },
+  {
+    "id": 1017,
+    "scene": "bedroom_0063",
+    "rgb_sha256": "0ea2eee2d20f38d7923b3b40211bc5f0dbb3216d5efdda082700fca483ad8920"
+  },
+  {
+    "id": 734,
+    "scene": "bathroom_0048",
+    "rgb_sha256": "aec7bd8b146485053dd6c5f9a2f83c58ad5b4a2de14e9f7291905756cee8c37e"
+  },
+  {
+    "id": 607,
+    "scene": "office_0018",
+    "rgb_sha256": "90348288fe491596b55c6a85f7b572b598c7998b6393f28e314a43cfcc7b6728"
+  },
+  {
+    "id": 647,
+    "scene": "bathroom_0007",
+    "rgb_sha256": "0116aecda8d048533f4d02808f50e23d781a9504c62ae1f33f11a49ffb4c38c7"
+  },
+  {
+    "id": 451,
+    "scene": "reception_room_0001",
+    "rgb_sha256": "d929c2f806065b7ac381d7fe2264d6e9322c9ee57799d5c8ccdc1897a396eceb"
+  },
+  {
+    "id": 1416,
+    "scene": "dining_room_0029",
+    "rgb_sha256": "96c7c5f2567f4d7872411175fea1b21ed857b94ed266544821a66fef397784db"
+  },
+  {
+    "id": 252,
+    "scene": "kitchen_0017",
+    "rgb_sha256": "31a4e53c6e54e26a33fc75c6d709f6775e5166fc094f5d80935c71bb973fe713"
+  },
+  {
+    "id": 852,
+    "scene": "kitchen_0043",
+    "rgb_sha256": "637a6a6d207c1e94447b20fa5d1cb4640995cd9208b83f9f731adb20474dbac2"
+  },
+  {
+    "id": 513,
+    "scene": "bedroom_0132",
+    "rgb_sha256": "dbbb0c78a3018a4e6c172c9486d909773477b59eb583e6af1f1ad6c52ef322d2"
+  },
+  {
+    "id": 151,
+    "scene": "living_room_0006",
+    "rgb_sha256": "3644c4ab368c25bf273836152a19229a80570ce72c856e9f8cb88bb419531444"
+  },
+  {
+    "id": 1230,
+    "scene": "living_room_0035",
+    "rgb_sha256": "e5ec01076d6a5354bd0eff427d39476bd8f7ac8569737ae4d18c7c5d495efe38"
+  },
+  {
+    "id": 414,
+    "scene": "office_kitchen_0003",
+    "rgb_sha256": "fefdca04acc26a8132ee4b8d864400466a9d65dec063235541cd7f48fdf0ab90"
+  },
+  {
+    "id": 1299,
+    "scene": "living_room_0058",
+    "rgb_sha256": "ead47e195d32408836161b80f661b6eaf4996ffa454283849b15d6d4a3b77bc4"
+  },
+  {
+    "id": 4,
+    "scene": "office_0004",
+    "rgb_sha256": "1418280e587068ce2197324af1131542bb2d90b00944b7d9bad4fd686d6c4765"
+  },
+  {
+    "id": 79,
+    "scene": "bedroom_0019",
+    "rgb_sha256": "9a2213e2df9264603effd0cd58072bc75fa90d204c827f57c47094f084f3b7bb"
+  },
+  {
+    "id": 1316,
+    "scene": "living_room_0068",
+    "rgb_sha256": "2dbdadb68fd7adf94e581f3a2e22dcf892728a89ffeb5771dcee4454566d2baa"
+  },
+  {
+    "id": 376,
+    "scene": "home_office_0007",
+    "rgb_sha256": "64a539ca003b08c5e1fd825fe803e45cfef4995535230e1d89f49b38b71d3198"
+  },
+  {
+    "id": 1414,
+    "scene": "dining_room_0028",
+    "rgb_sha256": "fc7dc3b990a8f2dd85fd1ed0678a7cdc5cc5ebda021d614295c77883f18041b2"
+  },
+  {
+    "id": 928,
+    "scene": "bedroom_0031",
+    "rgb_sha256": "77ef954eb24ea937bcb4ee0905dd865d967edc155a20355fca0c2c61ccdb3c31"
+  },
+  {
+    "id": 134,
+    "scene": "kitchen_0008",
+    "rgb_sha256": "c5cb2aec623018fd7425031e1c3415bae3ae59e2d221c3cbb7f0cb2a3d01ca98"
+  },
+  {
+    "id": 942,
+    "scene": "bedroom_0036",
+    "rgb_sha256": "9378e342a9eefec8abe1411a58fe5181de207c1ea3e6419d6b1bf81b197659da"
+  },
+  {
+    "id": 505,
+    "scene": "bathroom_0057",
+    "rgb_sha256": "7ce15221470f3b58b8e243a7ff5a8b0fef5428b9ed4705caef935c706eadddf0"
+  },
+  {
+    "id": 1167,
+    "scene": "bedroom_0116",
+    "rgb_sha256": "b0a8008002d1d63a38757977be07891719d6e84556240d553371910173ae47af"
+  }
+]

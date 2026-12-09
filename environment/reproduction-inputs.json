@@ -1,0 +1,61 @@
+{
+  "downloads": [
+    {
+      "name": "Middlebury quarter-resolution stereo images and calibration",
+      "path": "data/raw/middlebury/MiddEval3-data-Q.zip",
+      "url": "https://vision.middlebury.edu/stereo/submit3/zip/MiddEval3-data-Q.zip",
+      "bytes": 30937533,
+      "sha256": "a1411f283b523541e0d2e8b3a1dd6618974a0e539aea0122490791a041fffc09"
+    },
+    {
+      "name": "Middlebury quarter-resolution left-view ground truth",
+      "path": "data/raw/middlebury/MiddEval3-GT0-Q.zip",
+      "url": "https://vision.middlebury.edu/stereo/submit3/zip/MiddEval3-GT0-Q.zip",
+      "bytes": 13555667,
+      "sha256": "489b6a4015951a3c865aa54c0f37dcb648b5d0efad8019264e22499cef35ca45"
+    },
+    {
+      "name": "NYU Depth V2 labeled dataset",
+      "path": "data/raw/nyuv2/nyu_depth_v2_labeled.mat",
+      "url": "https://horatio.cs.nyu.edu/mit/silberman/nyu_depth_v2/nyu_depth_v2_labeled.mat",
+      "bytes": 2972037809,
+      "sha256": "2d724b0c0ab358aa1ce5df855e5bd14a2279ab7202efe22f32a30d612dcb86aa"
+    },
+    {
+      "name": "NYU Depth V2 official split",
+      "path": "data/raw/nyuv2/splits.mat",
+      "url": "https://horatio.cs.nyu.edu/mit/silberman/indoor_seg_sup/splits.mat",
+      "bytes": 2626,
+      "sha256": "6e081404491a8bfba2f066beaa9713ef6046f9007aa5f799f2a350506a580cee"
+    },
+    {
+      "name": "Depth-Anything-V2-Small",
+      "revision": "03876f8651c73a60fe4c2c48294e09fcb6838fcf",
+      "path": "third_party/Depth-Anything-V2/checkpoints/depth_anything_v2_vits.pth",
+      "url": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small/resolve/03876f8651c73a60fe4c2c48294e09fcb6838fcf/depth_anything_v2_vits.pth",
+      "bytes": 99218434,
+      "sha256": "715fade13be8f229f8a70cc02066f656f2423a59effd0579197bbf57860e1378"
+    },
+    {
+      "name": "Video-Depth-Anything-Small",
+      "revision": "256875362cff76724b920335dfb4b29dd611f66e",
+      "path": "third_party/Video-Depth-Anything/checkpoints/video_depth_anything_vits.pth",
+      "url": "https://huggingface.co/depth-anything/Video-Depth-Anything-Small/resolve/256875362cff76724b920335dfb4b29dd611f66e/video_depth_anything_vits.pth",
+      "bytes": 116440756,
+      "sha256": "13379300b739e659f076a59d52e9801bd8d38c541a7e71f73bbca4dcfb013609"
+    }
+  ],
+  "videos_in_pinned_checkout": [
+    {
+      "path": "third_party/Video-Depth-Anything/assets/example_videos/davis_rollercoaster.mp4",
+      "sha256": "7268cbecd9806a1e90a416de50dc02e50b4ae01428d5971837cf679dd0c87cb8",
+      "selection": "all 70 original frames at 24 FPS"
+    },
+    {
+      "path": "third_party/Video-Depth-Anything/assets/example_videos/Tokyo-Walk_rgb.mp4",
+      "sha256": "097f16c33dd8c8d1d2a24d9ea31a90b76bd0ee324b958a47385183e3547a63a8",
+      "selection": "optional; first 100 original frames at 15 FPS"
+    }
+  ],
+  "unidepth_weights_manifest": "environment/unidepth-checkpoint.json"
+}

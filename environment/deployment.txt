@@ -1,0 +1,4 @@
+tensorrt-cu12==10.13.3.9
+onnx==1.17.0
+onnxruntime-gpu==1.22.0
+onnxsim==0.4.36

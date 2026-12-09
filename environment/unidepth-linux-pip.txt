@@ -1,0 +1,5 @@
+--index-url https://pypi.org/simple
+--extra-index-url https://download.pytorch.org/whl/cu121
+-c unidepth-linux-constraints.txt
+xformers @ https://download.pytorch.org/whl/cu121/xformers-0.0.28.post3-cp310-cp310-manylinux_2_28_x86_64.whl#sha256=648483325366fb3c6a42246f99646101d3cfd678725b3ffc50a4708a222ae973
+-r ../third_party/UniDepth/requirements.txt

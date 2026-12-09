@@ -1,0 +1,15 @@
+{
+  "question": "Can a device-resident renderer reduce complete image latency relative to the verified fast CPU renderer while preserving the same depth and blur?",
+  "primary": ["D0_OpenCV", "D0_GPU"],
+  "arms": ["N0_SciPy", "D0_SciPy", "D0_OpenCV", "D0_GPU", "C0_GPU"],
+  "secondary": "C0_GPU is a speed-tier sensitivity check. D0 keeps the native internal resolution.",
+  "timing_panel": "The existing 24 distinct development scenes in pure_vits_final/registration.json",
+  "quality_panel": "The existing 604 development RGBs from 185 scenes; the new experiment reads no test ground truth.",
+  "timing": "In-memory uint8 RGB to a new CPU uint8 RGB, batch one, synchronous sequential delivery. Independent processes, five rounds per process, eight untimed warmups per arm/block. Rotate five arms and reverse their ordering in the second process. Also time each arm alone in two fresh processes.",
+  "stages": "Separate instrumented passes on the same images. A synchronized host boundary after depth measures depth plus upload and any required depth download. The remaining time measures rendering plus final delivery. Stack arithmetic means from the same profiled calls.",
+  "memory": "Three fresh single-arm processes per method. Sample device-wide CUDA memory every 2 ms during warm application calls, recording empty context, absolute sampled peak and increment above that process's empty context. Timing and memory sampling use separate blocks.",
+  "render": {"sigma_px": 8, "radius_px": 24, "boundary": "half-sample symmetric", "near_m": 2, "far_m": 2.5, "rounding": "nearest, ties to even"},
+  "selection": "Team criteria for recommending D0_GPU: lower P50 and P95 than D0_OpenCV in both rotated processes, maximum full-frame channel difference at most one level against SciPy at identical D0 depth, and warm peak increment within 128 MiB of D0_OpenCV. Report all observed trade-offs.",
+  "throughput_target": "A separate stretch goal is measured sequential throughput above 100 FPS and P95 below 10 ms in both rotated and both isolated sessions; report each measure independently.",
+  "official_nyu": "Reuse sealed D0 scores on the historical 654-image split. No parameter fitting or test GT access."
+}

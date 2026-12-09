@@ -1,0 +1,105 @@
+# Monocular metric depth and video consistency
+
+This is the reproduction code for AIAA 3201 Project 3. We chose efficient deployment (E) as our Part 3 improvement. UniDepthV2 ViT-S predicts metric depth from RGB. D0 keeps the baseline's 490 × 644 internal resolution, uses TensorRT FP16 and returns the depth-weighted background blur directly from the GPU. All model weights are frozen. The course inputs and outputs are 480 × 640 for NYU.
+
+| Course task | Implementation | Result in the report |
+|---|---|---|
+| 5.1 · Classical stereo and framewise video | [StereoSGBM and Depth Anything V2 Small](scripts/part1) | 15 Middlebury scenes, 2.500 px mean disparity error, 78.046% coverage |
+| 5.2 · Single-image metric depth and video consistency | [UniDepth inference, NYU evaluation, Video Depth Anything and comparison rendering](scripts/part2) | Unmodified RGB-only UniDepth scored 0.11453 AbsRel, 0.39883 m RMSE and 89.23% δ₁. The two relative-depth models processed the same 70 frames at 24 FPS. |
+| 5.3 · Efficient deployment and application | [Engine export, rendering, timing and figure reproduction](scripts/part3) | D0 scored 0.11433 AbsRel, 0.39869 m RMSE and 89.23% δ₁. The full D0 GPU blur took 7.96 ms median and 8.62 ms P95 on an RTX 4060 Ti. |
+| Supplement to Table 5 | [A/B/C/D/F methods](scripts/explorations) | Method-specific comparisons accompany the formal E result. |
+
+![Depth inference and blur rendering time by pipeline](examples/application_stages.png)
+
+## Inputs and environments
+
+Run the commands from the repository root. All modules use Python 3.10. Git is required for the three pinned upstream checkouts. The preparation commands use the exact revisions, asset URLs, file sizes and SHA-256 digests recorded under [environment](environment). Set up the sources before installing the requirements.
+
+~~~bash
+python -m scripts.shared.prepare sources
+python -m scripts.shared.prepare stereo
+python -m scripts.shared.prepare video
+python -m scripts.shared.prepare nyu
+python -m scripts.shared.prepare unidepth
+~~~
+
+The stereo archives are merged under data/raw/middlebury/MiddEval3/trainingQ. The NYU group contains the labelled HDF5 file and official splits.mat. The video group installs the two Small checkpoints inside their upstream checkouts. The UniDepth group installs the versioned configuration and safetensors weights. Each group accepts --verify-only to check an existing installation.
+
+**Parts 1 and 2 video.** Use the Windows CUDA environment for matching the published video outputs.
+
+~~~powershell
+py -3.10 -m venv .venv-video
+.\.venv-video\Scripts\python -m pip install -r environment/step2-windows-pip.txt
+.\.venv-video\Scripts\Activate.ps1
+~~~
+
+**NYU and TensorRT.** Use Linux x86-64 or WSL2 with an NVIDIA GPU and CUDA-compatible driver. The reference system had an 8 GiB RTX 4060 Ti, PyTorch 2.5.1+cu121 and TensorRT 10.13.3.9. Rebuild a plan on the target GPU. The exporter checks ONNX Runtime FP32 against the fixed-grid PyTorch graph, then checks the TensorRT output against the same reference.
+
+~~~bash
+python3.10 -m venv .venv-depth
+source .venv-depth/bin/activate
+python -m pip install -r environment/unidepth-linux-pip.txt
+python -m pip install -r environment/deployment.txt
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=2
+~~~
+
+## 5.1 and 5.2 baselines
+
+~~~bash
+python -m scripts.part1.stereo --output runs/stereo
+python -m scripts.part1.framewise
+python -m scripts.part2.video
+python -m scripts.part2.compare
+~~~
+
+Stereo saves signed floating-point disparity in pixels, its valid mask, metric depth, a disparity visualization and per-scene statistics. The scene macro average weights each scene equally. A disparity is valid when finite, nonnegative and positive after adding doffs. MAE uses the intersection with finite positive ground truth. Coverage uses all valid ground truth in the region as its denominator.
+
+The three video commands run in order. The resulting outputs/video/davis_rollercoaster/comparison folder contains the labelled RGB / framewise / video MP4 and its rendering metadata. Both models use the same decoded RGB frames. Each has one fixed inferno range for the whole clip. The optional --clip Tokyo-Walk_rgb uses the first 100 frames.
+
+~~~bash
+python -m scripts.part2.metric --image examples/input.png --output runs/native
+python -m scripts.part2.metric --split test --output runs/native-test
+python -m scripts.part2.score --split test --predictions runs/native-test --per-image runs/native-scores.csv
+~~~
+
+The predictor reads only RGB. The scorer crops rows 45–470 and columns 41–600 (zero-based), masks GT strictly inside 0.001–10 m, clips predictions to that range, and averages the three metrics per image. Ground truth is used only by the scorer. File names are six-digit zero-based NYU IDs. The test set had been used in earlier project studies. The final E rendering study reused sealed scores and accessed development RGB for timing and image checks.
+
+## 5.3 · Build, render and measure E
+
+~~~bash
+python -m scripts.part3.build --mode d0 --output runs/d0
+python -m scripts.part3.render examples/input.png runs/blur.png --plan runs/d0/default.plan --depth runs/depth.npy
+python -m scripts.part2.metric --split test --plan runs/d0/default.plan --output runs/d0-test
+python -m scripts.part2.score --split test --predictions runs/d0-test --per-image runs/d0-scores.csv
+~~~
+
+To score the submitted depths directly, extract depth_results.zip and pass its part3/official/D0.npy as --predictions. It contains 654 float32 maps in the official split order. Rebuilt plans may select different FP16 kernels. The compiled plan identity and the exporter’s numerical checks are recorded in build.json.
+
+The baseline application uses a Gaussian with σ = 8 px, radius 24, reflected boundaries and a smooth transition from 2 to 2.5 m. D0 runs the identical operation on the inference stream. The timing starts with in-memory uint8 RGB and ends with the complete uint8 RGB image on the host. Image decoding, writing and optional metric depth readback sit outside this interval.
+
+~~~bash
+python -m scripts.part3.benchmark --arm N0_SciPy --output runs/native-cpu.json
+python -m scripts.part3.benchmark --arm D0_SciPy --plan runs/d0/default.plan --output runs/d0-scipy.json
+python -m scripts.part3.benchmark --arm D0_OpenCV --plan runs/d0/default.plan --output runs/d0-opencv.json
+python -m scripts.part3.benchmark --arm D0_GPU --plan runs/d0/default.plan --output runs/d0-gpu.json
+python -m scripts.part3.build --mode c0 --output runs/c0
+python -m scripts.part3.benchmark --arm C0_GPU --plan runs/c0/default.plan --output runs/c0-gpu.json
+python -m scripts.part3.fidelity --plan runs/d0/default.plan --output runs/fidelity.json
+python -m scripts.part3.aggregate --output runs/paper-figure
+~~~
+
+Each benchmark command measures one pipeline in its own process on the same 24 development RGB images. It reports serial throughput, P50, P95, a separate stage breakdown and device-wide peak memory alongside the increment over an empty CUDA context. C0 uses the smaller 434 × 574 grid. The aggregate command uses the archived rotated and isolated measurements, checks their worker receipts, regenerates Figure 7 and verifies every entry in the published summary. It runs on CPU with NumPy and Matplotlib.
+
+## Team explorations
+
+The optional methods take predictions from the appropriate baseline. A and D operate on the framewise DA-V2 video. B uses the unmodified metric prediction and the single global scale 0.9428609556 frozen on the development split. C refines local metric depth using RGB guidance. F uses depth to control the amount of background blur. For pixel-level comparison to the team's A/C/D/F replay use OpenCV 4.10.
+
+~~~bash
+python -m scripts.explorations.run A --output runs/A.npz
+python -m scripts.explorations.run D --output runs/D.npz
+python -m scripts.explorations.run B --depth runs/native/input.npy --output runs/B.npy
+python -m scripts.explorations.run C --image examples/input.png --depth runs/native/input.npy --output runs/C.npy
+python -m scripts.explorations.run F --image examples/input.png --depth runs/native/input.npy --output runs/F.png
+~~~
+
+The three development cases and the A–F comparison have representative visuals in [examples](examples). Numeric summaries, per-image scores, the frozen scale and the timing records used in the paper are in [evidence](evidence). The Canvas results archive additionally contains the playable videos and the complete D0 metric depth stack.

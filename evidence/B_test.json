@@ -1,0 +1,251 @@
+{
+  "started_at_utc": "2026-11-15T15:27:10.561404+00:00",
+  "completed_at_utc": "2026-11-15T15:27:39.728543+00:00",
+  "images": 654,
+  "scenes": 215,
+  "index_sha256_int64_le": "0335de45a731e3f387491d02e664e61d316e6027424f1c32b00aaa294eb5cf00",
+  "frozen_rule": "b1",
+  "frozen_sha256": "19db0237e45fc5c41b7cdef237a3d69eeb5fd8ecf775ad566bcb56362ffb75f6",
+  "test_access_sha256": "b6a587fe5866533322f7c429567a6eb9f859c2dcce92a52a9b43b8ca130c66c4",
+  "means": {
+    "b0": {
+      "abs_rel": 0.11453214875765583,
+      "rmse_m": 0.3988269161002995,
+      "delta1": 0.8922542902675995
+    },
+    "frozen": {
+      "abs_rel": 0.1014634181726817,
+      "rmse_m": 0.39414694778518156,
+      "delta1": 0.8975299554718731
+    }
+  },
+  "frozen_minus_b0": {
+    "abs_rel": -0.013068730584974125,
+    "rmse_m": -0.004679968315117966,
+    "delta1": 0.005275665204273583
+  },
+  "all_three_improve_beyond_tolerance": true,
+  "paired_counts": {
+    "abs_rel": {
+      "improved": 395,
+      "tied": 0,
+      "worsened": 259,
+      "severe_worsened": 198,
+      "severe_threshold": 0.02,
+      "worst": [
+        {
+          "python_index": 1249,
+          "change": 0.05319941097864844
+        },
+        {
+          "python_index": 327,
+          "change": 0.05271581302346454
+        },
+        {
+          "python_index": 844,
+          "change": 0.05268706357888063
+        },
+        {
+          "python_index": 1079,
+          "change": 0.05246225738550202
+        },
+        {
+          "python_index": 1194,
+          "change": 0.052366299767239874
+        },
+        {
+          "python_index": 1116,
+          "change": 0.05234223943268493
+        },
+        {
+          "python_index": 761,
+          "change": 0.05211919806999797
+        },
+        {
+          "python_index": 1229,
+          "change": 0.05211728697205463
+        },
+        {
+          "python_index": 975,
+          "change": 0.05211649470624988
+        },
+        {
+          "python_index": 1038,
+          "change": 0.0520194882300849
+        }
+      ]
+    },
+    "rmse_m": {
+      "improved": 328,
+      "tied": 0,
+      "worsened": 326,
+      "severe_worsened": 127,
+      "severe_threshold": 0.1,
+      "worst": [
+        {
+          "python_index": 1334,
+          "change": 0.22723054752838512
+        },
+        {
+          "python_index": 1339,
+          "change": 0.22562506932451454
+        },
+        {
+          "python_index": 1205,
+          "change": 0.2239186028900988
+        },
+        {
+          "python_index": 801,
+          "change": 0.2227360743740745
+        },
+        {
+          "python_index": 316,
+          "change": 0.21909162502097512
+        },
+        {
+          "python_index": 1337,
+          "change": 0.21840075783732082
+        },
+        {
+          "python_index": 354,
+          "change": 0.20190514661023662
+        },
+        {
+          "python_index": 1260,
+          "change": 0.20006471820389182
+        },
+        {
+          "python_index": 1279,
+          "change": 0.19902993135205915
+        },
+        {
+          "python_index": 1301,
+          "change": 0.19844619703933086
+        }
+      ]
+    },
+    "delta1": {
+      "improved": 362,
+      "tied": 6,
+      "worsened": 286,
+      "severe_worsened": 69,
+      "severe_threshold": 0.05,
+      "worst": [
+        {
+          "python_index": 765,
+          "change": -0.6877850435949028
+        },
+        {
+          "python_index": 1406,
+          "change": -0.6555835010060362
+        },
+        {
+          "python_index": 1097,
+          "change": -0.5365610328638497
+        },
+        {
+          "python_index": 1286,
+          "change": -0.5362592219986586
+        },
+        {
+          "python_index": 133,
+          "change": -0.5149773641851106
+        },
+        {
+          "python_index": 463,
+          "change": -0.4760689134808853
+        },
+        {
+          "python_index": 1368,
+          "change": -0.46080650570087184
+        },
+        {
+          "python_index": 1298,
+          "change": -0.441004359490275
+        },
+        {
+          "python_index": 841,
+          "change": -0.41823440643863175
+        },
+        {
+          "python_index": 1301,
+          "change": -0.41610496311200534
+        }
+      ]
+    }
+  },
+  "numeric_tolerance": 1e-06,
+  "signed_error_m": {
+    "b0": 0.06832244232531824,
+    "frozen": -0.0905264459816956
+  },
+  "regions": {
+    "mean_abs_rel": {
+      "boundary": {
+        "images": 654,
+        "b0": 0.17841321677411526,
+        "frozen": 0.16299733816534528
+      },
+      "interior": {
+        "images": 654,
+        "b0": 0.11076751922495182,
+        "frozen": 0.09788983141325318
+      }
+    },
+    "absolute_jump_m": 0.1,
+    "relative_jump": 0.1,
+    "dilation_radius_px": 2,
+    "input": "filled GT, four-connected jumps before crop"
+  },
+  "inference": {
+    "gpu": "NVIDIA GeForce RTX 4060 Ti",
+    "parameter_dtype": "torch.float32",
+    "precision": "official infer CUDA FP16 autocast",
+    "network_input": {
+      "shape": [
+        1,
+        3,
+        490,
+        644
+      ],
+      "dtype": "torch.float32",
+      "cuda_autocast_enabled": true,
+      "cuda_autocast_dtype": "torch.float16"
+    },
+    "rgb_shape": [
+      480,
+      640,
+      3
+    ],
+    "output_shape": [
+      480,
+      640
+    ],
+    "scope": "infer with CUDA synchronization; excludes output CPU copy, data loading, metrics, hashing and file saving",
+    "warmup_calls": 3,
+    "mean_ms": 28.42156267125339,
+    "median_ms": 28.431691999969644,
+    "p95_ms": 29.47487919998082,
+    "peak_allocated_bytes": 508515328,
+    "peak_reserved_bytes": 631242752
+  },
+  "cpu_scale_application": {
+    "scope": "in-memory float32-to-float64 conversion, allocation and multiplication",
+    "warmup_calls": 3,
+    "batches": 5,
+    "calls_per_batch": 10,
+    "mean_ms": 0.064101510764526,
+    "median_ms": 0.06329997000000001,
+    "p95_ms": 0.070508357
+  },
+  "baseline_hashes": {
+    "run_info.json": "d88cf8ecd1b3cfba20770d66bb4af0e2c9a06e69db65de1c95fdfdac80cf1ccd",
+    "summary.json": "86dbfbb9d38b2583ebf7de60de2fb1ac8502c8479da26ffcc9adf5beb63b6b48",
+    "per_image_metrics.csv": "a8b0edead879645f12da5f4459b0c123bf08fa816b947656d1ac9017d5fc3b50"
+  },
+  "source_hashes": {
+    "scripts/strict_5_3b/test_score.py": "db986bea4bf2599494e79d2c6c5b83d4f6d3852e61ec226e1f4f6c68871affa0",
+    "scripts/evaluate_nyu_calibration.py": "692f209582e06fdf238beffd4ba8cd6ca76e3dffd3eb0eb8c70c33f85c4d566f"
+  },
+  "per_image_sha256": "2849791c5918c6b4381f7eec05679a20294bb057b2575d2bf3325e56c3bcb63c"
+}

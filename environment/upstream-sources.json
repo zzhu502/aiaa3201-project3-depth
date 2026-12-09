@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Depth-Anything-V2",
+    "url": "https://github.com/DepthAnything/Depth-Anything-V2.git",
+    "commit": "a561b849ebae10a6f5ef49e26c83cbbcd36c71bf",
+    "relative_path": "third_party/Depth-Anything-V2",
+    "requirements_sha256": "07E5DA2A9A512799358670D5C9C9A4C497E52749D3D6A37BE7DE4126F11F7C2B"
+  },
+  {
+    "name": "Video-Depth-Anything",
+    "url": "https://github.com/DepthAnything/Video-Depth-Anything.git",
+    "commit": "4f5ae23172ba60fd7bc11ef671cca678842c7072",
+    "relative_path": "third_party/Video-Depth-Anything",
+    "requirements_sha256": "E482086C157795A4130E22B1FC07D2750A9C3C10E676704EDA637E24E9222AA6"
+  }
+]

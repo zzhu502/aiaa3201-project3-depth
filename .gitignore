@@ -1,0 +1,7 @@
+/.venv*/
+/third_party/
+/data/
+/runs/
+/outputs/
+__pycache__/
+*.pyc

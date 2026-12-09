@@ -1,0 +1,101 @@
+{
+  "opencv": "4.10.0",
+  "video": {
+    "readback": {
+      "decoded_frames": 70,
+      "reported_frames": 70.0,
+      "reported_fps": 24.0,
+      "frame_size_wh": [
+        1280,
+        784
+      ]
+    },
+    "display": {
+      "cmap": "inferno",
+      "range": [
+        0.0,
+        3.813261032104492
+      ]
+    },
+    "mean_pair_warp_mae_relative_units": {
+      "DAV2": 0.034859871534684575,
+      "A": 0.02297914068173161,
+      "D": 0.03267277035469743
+    },
+    "mean_valid_fraction": 0.9329847901570048,
+    "changed_fraction_all_pixels": {
+      "DAV2": 0.0,
+      "A": 0.2842206721230159,
+      "D": 0.019517981150793652
+    }
+  },
+  "nyu": {
+    "development": {
+      "images": 795,
+      "raw": {
+        "abs_rel": 0.11794542100756207,
+        "rmse_m": 0.43035929696108804,
+        "delta1": 0.8841855904820959
+      },
+      "C": {
+        "abs_rel": 0.11762102527822833,
+        "rmse_m": 0.42683514634898534,
+        "delta1": 0.8843901300887084
+      },
+      "C_absrel_improved": 661,
+      "F_mean_rgb_change_levels": 0.32142132359364084,
+      "F_sharp_pixels_checked": 66820110,
+      "F_mean_changed_fraction": 0.1876155742269392
+    },
+    "test": {
+      "images": 654,
+      "raw": {
+        "abs_rel": 0.11453214875765583,
+        "rmse_m": 0.3988269161002995,
+        "delta1": 0.8922542902675995
+      },
+      "C": {
+        "abs_rel": 0.11429297578291257,
+        "rmse_m": 0.395976109143692,
+        "delta1": 0.8924218347803438
+      },
+      "C_absrel_improved": 523,
+      "F_mean_rgb_change_levels": 0.30692884200857967,
+      "F_sharp_pixels_checked": 58634862,
+      "F_mean_changed_fraction": 0.18865998403255607,
+      "edge_means": {
+        "raw_f1": 0.563682263696326,
+        "raw_gt_to_pred_px": 5.390146910597425,
+        "raw_texture_fp": 0.010999520713374308,
+        "C_f1": 0.5411850307518011,
+        "C_gt_to_pred_px": 5.496842604346961,
+        "C_texture_fp": 0.014938745892462848
+      },
+      "C_f1_improved": 230,
+      "B_scale": 0.9428609556447466,
+      "B_replayed": {
+        "abs_rel": 0.1014634181726817,
+        "rmse_m": 0.39414694778518156,
+        "delta1": 0.8975299554718731
+      }
+    },
+    "figure_rois": {
+      "dev_2_C_xywh": [
+        87,
+        345,
+        96,
+        96
+      ],
+      "dev_902_F_xywh": [
+        151,
+        328,
+        96,
+        96
+      ]
+    }
+  },
+  "media_sha256": {
+    "video_A_D.mp4": "6491f3bc279e178a4d4eb01ebed2836b28dcd2abe74afd1b4ddf235191203743",
+    "image_C_F.png": "fba2a56c528f3293f33aff72534ba321de7dd0db03d6704d8d0b0689da68f41f"
+  }
+}
