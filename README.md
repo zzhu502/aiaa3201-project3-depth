@@ -90,6 +90,25 @@ python -m scripts.part3.aggregate --output runs/paper-figure
 
 Each benchmark command measures one pipeline in its own process on the same 24 development RGB images. It reports serial throughput, P50, P95, a separate stage breakdown and device-wide peak memory alongside the increment over an empty CUDA context. C0 uses the smaller 434 × 574 grid. The aggregate command uses the archived rotated and isolated measurements, checks their worker receipts, regenerates Figure 7 and verifies every entry in the published summary. It runs on CPU with NumPy and Matplotlib.
 
+### Tables 2 and 3
+
+Recompute the depth latency and the historical ablations on CPU with Python and NumPy. This command uses only the small files included in this repository.
+
+~~~bash
+python -m scripts.part3.depth_results
+~~~
+
+For Table 2, [the original rotated timing CSV](evidence/depth_rotated.csv) contains 120 host-RGB-to-host-depth calls per arm, covering five rounds and 24 development scenes. At the same 490 × 644 grid, single-output PyTorch and TensorRT reached 23.07 and 6.97 ms median, respectively (P95 25.79 and 7.31 ms). The full application in Figure 7 ends after rendering and RGB readback. The three starred NYU test scores in Table 2 come from native N0 on 654 images. The [parity record](evidence/n0_single_check.json) covers a separate set of 604 development images on which N0-single and N0 returned identical depth.
+
+To take new GPU measurements, prepare the NYU data, the pinned UniDepth checkpoint and the Linux environment above. Build the D0 and C0 plans on the target GPU. The first command compares native and single-output depth on the registered 604 images. The second rotates N0, N0-single, L0, D0 and C0 with eight warmups per block. It times a synchronized call from in-memory RGB to one independent float32 depth map on the host, then computes the output digest outside the timed interval. Each command writes a CSV and a JSON summary.
+
+~~~bash
+python -m scripts.part3.depth_benchmark parity --output runs/depth-parity
+python -m scripts.part3.depth_benchmark time --d0-plan runs/d0/default.plan --c0-plan runs/c0/default.plan --output runs/depth-timing
+~~~
+
+Table 3 uses [records from the earlier low-grid study](evidence/low_grid_ablations.zip). The CPU command reads the 654 per-image scores, the 24-image timing panel and each arm's independent memory measurement. In those records, `fp16` denotes H0, `int8` denotes the encoder-only INT8 arm, and `legacy` denotes the texture gate. The prefix-reuse and discard-and-rerun paths share the recorded routed depth scores and have separate measured timings and memory. These files reproduce the table statistics. The public engine builder supports the D0 and C0 FP16 configurations used for fresh measurements.
+
 ## Team explorations
 
 The optional methods take predictions from the appropriate baseline. A and D operate on the framewise DA-V2 video. B uses the unmodified metric prediction and the single global scale 0.9428609556 frozen on the development split. C refines local metric depth using RGB guidance. F uses depth to control the amount of background blur. For pixel-level comparison to the team's A/C/D/F replay use OpenCV 4.10.

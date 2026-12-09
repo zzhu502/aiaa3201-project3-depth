@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
+import torch.nn.functional as F
 
 from scripts.shared.files import ROOT, read_json, sha256_file
 
@@ -67,3 +68,26 @@ class NativeInferBackend:
         x = torch.from_numpy(rgb).permute(2, 0, 1).contiguous()
         out = self.model.infer(x)["depth"][0, 0].detach().float().cpu().numpy()
         return np.ascontiguousarray(out, dtype=np.float32)
+
+
+class NativeDepthOnlyBackend(NativeInferBackend):
+    """The N0-single control: native FP16 forward with only host metric depth as output."""
+
+    def __init__(self):
+        super().__init__()
+        from unidepth.utils.constants import IMAGENET_DATASET_MEAN, IMAGENET_DATASET_STD
+
+        self.mean = torch.tensor(IMAGENET_DATASET_MEAN, device="cuda", dtype=torch.float32).view(1, 3, 1, 1)
+        self.std = torch.tensor(IMAGENET_DATASET_STD, device="cuda", dtype=torch.float32).view(1, 3, 1, 1)
+
+    def __call__(self, rgb: np.ndarray) -> np.ndarray:
+        if rgb.shape != (480, 640, 3) or rgb.dtype != np.uint8:
+            raise ValueError("Expected 480 x 640 uint8 RGB")
+        x = torch.from_numpy(rgb).permute(2, 0, 1).contiguous().unsqueeze(0).to("cuda")
+        with torch.autocast(device_type="cuda", dtype=torch.float16):
+            x = (x.float() / 255.0 - self.mean) / self.std
+            x = F.interpolate(x, size=(490, 644), mode="bilinear", align_corners=False)
+            _, outputs = self.model.encode_decode({"image": x, "camera": None}, image_metas=[])
+            depth = F.interpolate(outputs["points"][:, -1:], size=(480, 640),
+                                  mode=self.model.interpolation_mode, align_corners=False)
+        return np.ascontiguousarray(depth[0, 0].detach().float().cpu().numpy(), dtype=np.float32)
