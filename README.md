@@ -47,14 +47,19 @@ export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=2
 
 ~~~bash
 python -m scripts.part1.stereo --output runs/stereo
-python -m scripts.part1.framewise
-python -m scripts.part2.video
-python -m scripts.part2.compare
 ~~~
 
 Stereo saves signed floating-point disparity in pixels, its valid mask, metric depth, a disparity visualization and per-scene statistics. The scene macro average weights each scene equally. A disparity is valid when finite, nonnegative and positive after adding doffs. MAE uses the intersection with finite positive ground truth. Coverage uses all valid ground truth in the region as its denominator.
 
-The three video commands run in order. The resulting outputs/video/davis_rollercoaster/comparison folder contains the labelled RGB / framewise / video MP4 and its rendering metadata. Both models use the same decoded RGB frames. Each has one fixed inferno range for the whole clip. The optional --clip Tokyo-Walk_rgb uses the first 100 frames.
+Run all three video commands in order in the Windows video environment. The comparison renderer uses the imageio-ffmpeg package from that environment.
+
+~~~powershell
+.\.venv-video\Scripts\python -m scripts.part1.framewise
+.\.venv-video\Scripts\python -m scripts.part2.video
+.\.venv-video\Scripts\python -m scripts.part2.compare
+~~~
+
+The resulting outputs/video/davis_rollercoaster/comparison folder contains the labelled RGB / framewise / video MP4 and its rendering metadata. Both models use the same decoded RGB frames. Each has one fixed inferno range for the whole clip. The optional --clip Tokyo-Walk_rgb uses the first 100 frames. For the NYU commands below, activate the Linux .venv-depth environment.
 
 ~~~bash
 python -m scripts.part2.metric --image examples/input.png --output runs/native
@@ -121,4 +126,18 @@ python -m scripts.explorations.run C --image examples/input.png --depth runs/nat
 python -m scripts.explorations.run F --image examples/input.png --depth runs/native/input.npy --output runs/F.png
 ~~~
 
-The three development cases and the A–F comparison have representative visuals in [examples](examples). Numeric summaries, per-image scores, the frozen scale and the timing records used in the paper are in [evidence](evidence). The Canvas results archive additionally contains the playable videos and the complete D0 metric depth stack.
+## Recomputing the reported comparisons
+
+The commands above run the exploration methods on supplied predictions. For the published numbers, extract the companion Canvas archive (depth_results.zip) and open START_HERE.html. The following paths are relative to that archive.
+
+| Report | Records and computation |
+|---|---|
+| Figure 4 | part3/application/figure4_data.json gives the plotting values and source hashes. Panel (a) uses an earlier 24-image test timing panel alongside accuracy over 654 images. Panel (c) uses three native-grid builds timed on development images. Build 1 and Table 2 use the same plan. Panel (b) reports only the measured total for D0 and N0. The standalone LaTeX source includes the CPU plotting script. |
+| Table 4 | Under part3/application/scipy/, group blur_timing.csv by session and method. Take P50 and P95 over five rounds of the same 24 images. The separately measured CPU renderer column comes from offclock_cpu_blur_ms in blur_stats.json. For fidelity, average each column of blur_quality.csv over the 604 development images. The saved confidence intervals resample the 185 scenes. |
+| Figure 7 | Run python -m scripts.part3.aggregate on CPU with the public evidence. The D0 + SciPy uninstrumented medians in the two rotated sessions were 37.66 and 29.28 ms. Pooling the calls gives 36.21 ms. The stacked bars use means from separately instrumented calls. |
+| Table 5, A and D | Average DAV2, A and D separately over the 69 rows of explorations/video_pairs.csv. Compute the percentage decrease from DAV2. Fusion and scoring share Farnebäck flow and forward–backward matching. The clip has no reference depth. |
+| Table 5, B and M | explorations/B_scale.json records the frozen B multiplier. Under explorations/M/, per_image.csv and test.json hold the original, B, camera-only and full M scores on the same 654 images. M training belongs to the team's historical workspace. |
+| Table 5, C | For the grayscale filter, average the F1 and texture false-edge columns in explorations/C_test_edges.csv. For the separate learned variant, group explorations/C_learned/per_image.csv by method (raw and new_C). For its full depth time, take the median ms in per_call.csv for raw and retreat in complete mode on the same 27 development images. This includes the auxiliary depth model and refinement. |
+| Table 5, F | explorations/F_run.json identifies the half-fallback variant. Average changed_fraction in explorations/F_test.csv over 654 images. A pixel counts if any RGB channel changes against ordinary blur at the same depth. Both F renderers use a linear 2–3 m transition and σ = 6 px. |
+
+The public evidence directory includes the A/C/D/F summary and the measured E runs. The companion archive supplies the per-image and per-pair diagnostics, playable videos and the complete D0 metric depth stack. The original C evaluator and M training scripts are archived in the team's research workspace. [Representative outputs](examples) · [Public evidence](evidence)
