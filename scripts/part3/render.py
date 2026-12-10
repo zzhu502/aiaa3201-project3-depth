@@ -21,7 +21,7 @@ def reflected_indices(length, radius, device):
 class DeviceBlur:
     """One serial batch-one pipeline. Every call returns independent host RGB storage."""
 
-    def __init__(self, net: PureTRTBackend):
+    def __init__(self, net):
         self.net = net
         self.radius = int(BLUR_SIGMA_PX * BLUR_TRUNCATE + 0.5)
         offsets = np.arange(-self.radius, self.radius + 1, dtype=np.float64)

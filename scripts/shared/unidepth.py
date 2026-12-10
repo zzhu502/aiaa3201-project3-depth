@@ -84,10 +84,15 @@ class NativeDepthOnlyBackend(NativeInferBackend):
         if rgb.shape != (480, 640, 3) or rgb.dtype != np.uint8:
             raise ValueError("Expected 480 x 640 uint8 RGB")
         x = torch.from_numpy(rgb).permute(2, 0, 1).contiguous().unsqueeze(0).to("cuda")
+        depth = self.predict_device_rgb(x)
+        return np.ascontiguousarray(depth[0, 0].cpu().numpy(), dtype=np.float32)
+
+    def predict_device_rgb(self, x):
+        """Predict metric depth from a device NCHW RGB tensor in the raw 0–255 range."""
         with torch.autocast(device_type="cuda", dtype=torch.float16):
             x = (x.float() / 255.0 - self.mean) / self.std
             x = F.interpolate(x, size=(490, 644), mode="bilinear", align_corners=False)
             _, outputs = self.model.encode_decode({"image": x, "camera": None}, image_metas=[])
             depth = F.interpolate(outputs["points"][:, -1:], size=(480, 640),
                                   mode=self.model.interpolation_mode, align_corners=False)
-        return np.ascontiguousarray(depth[0, 0].detach().float().cpu().numpy(), dtype=np.float32)
+        return depth.detach().float()

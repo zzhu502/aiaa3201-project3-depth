@@ -1,0 +1,20 @@
+{
+  "study": "Native-grid depth backend and blur renderer, paired application study",
+  "arms": ["N0-single_SciPy", "D0_SciPy", "N0-single_GPU", "D0_GPU"],
+  "primary": ["N0-single_GPU", "D0_GPU"],
+  "endpoint": "Host 480x640 uint8 RGB to an independent host uint8 RGB, warm batch one. Both backends use the same host float32 packing and one RGB upload. GPU rendering shares the raw input and keeps depth on device.",
+  "predicted_effect": "With identical GPU rendering, native-grid TensorRT should reduce median and P95 latency and peak device memory. Report all observed differences, including reversals.",
+  "grid": [490, 644],
+  "rounds": 4,
+  "warmups_per_block": 8,
+  "mixed_processes": 2,
+  "isolated_timing_processes_per_arm": 2,
+  "fresh_memory_processes_per_arm": 3,
+  "timing": "24 distinct registered development scenes. Rotate the four arms through every position, then reverse the starting order in another process. Measure serial FPS from elapsed block time.",
+  "memory": "Separate warm sampling at 2 ms in fresh single-arm processes. Report the median absolute device peak and median increment over the same process's empty CUDA context.",
+  "fidelity": "604 development images in 185 scenes. Check depth digests against each backend's own frozen reference. Compare full-frame GPU RGB with the SciPy render at identical depth. Report maximum channel deviation and the number of differences larger than one 8-bit level.",
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 20261210,
+  "interval": "Resample paired rounds within each of the two fixed mixed sessions and the same 24 scene IDs across sessions. Compute percentile intervals for the P50 and P95 ratios and millisecond savings. Intervals are conditional on these sessions and hardware.",
+  "test_gt_reads": 0
+}

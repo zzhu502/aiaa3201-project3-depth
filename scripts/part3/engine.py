@@ -5,6 +5,12 @@ import numpy as np
 import torch
 
 
+def host_rgb_tensor(rgb):
+    if rgb.shape != (480, 640, 3) or rgb.dtype != np.uint8:
+        raise ValueError("Expected 480x640 RGB uint8")
+    return torch.from_numpy(np.ascontiguousarray(rgb.transpose(2, 0, 1)[None], dtype=np.float32))
+
+
 class PureTRTBackend:
     """Static TensorRT FP16 engine runner for unmodified UniDepthV2 ViT-S (D0 or C0)."""
 
@@ -31,11 +37,9 @@ class PureTRTBackend:
         self.stream.wait_stream(torch.cuda.current_stream())
 
     def enqueue(self, rgb):
-        if rgb.shape != (480, 640, 3) or rgb.dtype != np.uint8:
-            raise ValueError("Expected 480x640 RGB uint8")
-        host = np.ascontiguousarray(rgb.transpose(2, 0, 1)[None], dtype=np.float32)
+        host = host_rgb_tensor(rgb)
         with torch.cuda.stream(self.stream):
-            self.x.copy_(torch.from_numpy(host))
+            self.x.copy_(host)
             if not self.context.execute_async_v3(self.stream.cuda_stream):
                 raise RuntimeError(f"TensorRT execute_async_v3 failed for {self.plan_path}")
 

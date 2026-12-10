@@ -98,6 +98,26 @@ python -m scripts.part3.aggregate --output runs/paper-figure
 
 Each benchmark command measures one pipeline in its own process on the same 24 development RGB images. It reports serial throughput, P50, P95, a separate stage breakdown and device-wide peak memory alongside the increment over an empty CUDA context. C0 uses the smaller 434 × 574 grid. The aggregate command uses the archived rotated and isolated measurements, checks their worker receipts, regenerates Figure 7 and verifies every entry in the published summary. It runs on CPU with NumPy and Matplotlib.
 
+### Matched native-grid deployment
+
+Section 7 reports a separate four-arm experiment on the same 24 development scenes. It uses the depth-only PyTorch forward (N0-single) and the frozen D0 plan. Both pack the same host RGB, upload it once and return the finished host RGB. In two balanced four-round sessions, deployment at fixed GPU blur reduced P50 from **24.18 to 7.81 ms** (3.09 times as fast, paired 95% interval 3.05–3.11). Serial throughput was 41.2 and 126.4 FPS. The sampled warm device peaks were 1802.5 and 1388.5 MiB, or 678 and 264 MiB over the empty context. With SciPy held fixed, P50 was 46.54 and 29.62 ms. Figure 7 retains its original five-configuration sessions.
+
+On all 604 development images, each backend reproduced its own frozen metric depth. Against SciPy at the same depth, the maximum GPU render difference was one 8-bit level for both paths. No new test scoring was performed. [Protocol](scripts/part3/matched_protocol.json) · [Individual timings and fidelity checks](evidence/matched_records.json) · [Statistics by session](evidence/matched_summary.json)
+
+Replay on CPU from the repository or from the Canvas ZIP. The optional LaTeX output reproduces the four rows in Section 7.
+
+~~~bash
+python -m scripts.part3.matched_results --check evidence/matched_summary.json --latex runs/matched-table.tex
+python -m scripts.part3.matched_results --records depth_results.zip
+~~~
+
+To collect new measurements, use the Linux CUDA environment and the D0 plan built on your GPU. The registered worker checks for other GPU processes. Repeated runs on a new TensorRT build may produce different output digests. The CPU replay reports those matches separately from the comparison to SciPy at identical depth.
+
+~~~bash
+python -m scripts.part3.matched_benchmark --plan runs/d0/default.plan --output runs/matched
+python -m scripts.part3.matched_results --records runs/matched/records.json --output runs/matched-summary.json
+~~~
+
 ### Tables 2 and 3
 
 Recompute the depth latency and the historical ablations on CPU with Python and NumPy. This command uses only the small files included in this repository.
