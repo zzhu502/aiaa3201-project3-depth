@@ -4,7 +4,7 @@ from pathlib import Path
 import shutil
 import subprocess
 from tempfile import NamedTemporaryFile
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
 from scripts.shared.files import ROOT, read_json, sha256_file
@@ -16,7 +16,10 @@ def fetch(path, item, verify):
         with NamedTemporaryFile(dir=path.parent, delete=False) as stream:
             partial = Path(stream.name)
         try:
-            with urlopen(item["url"], timeout=90) as response, partial.open("wb") as out:
+            request = Request(item["url"], headers={
+                "User-Agent": "AIAA3201-Project3/1.0 (+https://github.com/zzhu502/aiaa3201-project3-depth)"
+            })
+            with urlopen(request, timeout=90) as response, partial.open("wb") as out:
                 shutil.copyfileobj(response, out)
             if partial.stat().st_size != item["bytes"] or sha256_file(partial) != item["sha256"]:
                 raise ValueError(f"Download differs from manifest: {item['name']}")
@@ -61,12 +64,19 @@ def main():
                 continue
             path = ROOT / item["path"]
             fetch(path, item, args.verify_only)
-            if args.group == "stereo" and not args.verify_only:
+            if args.group == "stereo":
                 # Both pinned archives contribute different files to trainingQ.
                 with ZipFile(path) as archive:
-                    for name in archive.namelist():
-                        if name.startswith("MiddEval3/trainingQ/"):
-                            archive.extract(name, path.parent)
+                    for member in archive.infolist():
+                        if member.is_dir() or not member.filename.startswith("MiddEval3/trainingQ/"):
+                            continue
+                        if args.verify_only:
+                            target = path.parent / member.filename
+                            if not target.is_file() or target.read_bytes() != archive.read(member):
+                                raise ValueError(f"Missing or modified stereo input: {target}. "
+                                                 "Run python -m scripts.shared.prepare stereo.")
+                        else:
+                            archive.extract(member, path.parent)
         if args.group == "video":
             for item in inputs["videos_in_pinned_checkout"]:
                 if sha256_file(ROOT / item["path"]) != item["sha256"]:

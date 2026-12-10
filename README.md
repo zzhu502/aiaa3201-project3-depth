@@ -24,7 +24,9 @@ python -m scripts.shared.prepare nyu
 python -m scripts.shared.prepare unidepth
 ~~~
 
-The stereo archives are merged under data/raw/middlebury/MiddEval3/trainingQ. The NYU group contains the labelled HDF5 file and official splits.mat. The video group installs the two Small checkpoints inside their upstream checkouts. The UniDepth group installs the versioned configuration and safetensors weights. Each group accepts --verify-only to check an existing installation.
+The stereo command merges both archives under `data/raw/middlebury/MiddEval3/trainingQ`. For a manual download, place [MiddEval3-data-Q.zip](https://vision.middlebury.edu/stereo/submit3/zip/MiddEval3-data-Q.zip) and [MiddEval3-GT0-Q.zip](https://vision.middlebury.edu/stereo/submit3/zip/MiddEval3-GT0-Q.zip) in `data/raw/middlebury/`, then run `python -m scripts.shared.prepare stereo` to check and extract them. The stereo `--verify-only` check covers both archives and their extracted training files.
+
+The NYU group contains the labelled HDF5 file and official splits.mat. The video group installs the two Small checkpoints inside their upstream checkouts. The UniDepth group installs the versioned configuration and safetensors weights. Each group accepts --verify-only to check an existing installation.
 
 **Parts 1 and 2 video.** Use the Windows CUDA environment for matching the published video outputs.
 
