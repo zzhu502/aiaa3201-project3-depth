@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "migration": "2026-11-12 portable Linux Python 3.10 venv paths and explicit source provenance",
+  "snapshot_commit": "6d33e589c90b4f04d31dd646caad6a730d8e5527",
+  "scope": "Environment guard, source verification and provenance dependencies only. Numerical algorithms, data/weight checks, inputs and historical outputs are unchanged.",
+  "files": {
+    "scripts/inspect_unidepth_sample.py": {
+      "portable_sha256": "207aa2aa32405610b3fd82f4ef993ef7e012524e19eed097e7d25daeca2f3601",
+      "historical_versions": [
+        {
+          "sha256": "2410b192c3d2c9f1dc42da36ce5cf6e8a2332e80d0caa75ba16bca7a867f43fa",
+          "git_commit": "6d33e589c90b4f04d31dd646caad6a730d8e5527"
+        }
+      ]
+    },
+    "scripts/run_unidepth_nyu.py": {
+      "portable_sha256": "5c8980f71a5745ca868fd39d488b3471f6cdf7e2eeab4c268a77d398e967607a",
+      "historical_versions": [
+        {
+          "sha256": "491aa13ab61573c9df26310b9c2d7fb6eba49cbde034bc3a224f188de6d2b0aa",
+          "git_commit": "6d33e589c90b4f04d31dd646caad6a730d8e5527"
+        },
+        {
+          "sha256": "942b8f77447fad9e7c13cbdb27188d9960e14a36bd0c447349c32c6e1ab21a4f",
+          "git_commit": "c8323b830492a21e4a6c218025e3c92701be4075"
+        }
+      ]
+    },
+    "scripts/run_nyu_calibration.py": {
+      "portable_sha256": "32fda74a0d99d044077cf8e88be90d885d2c8e5b2c472dba18737c2b1df332a9",
+      "historical_versions": [
+        {
+          "sha256": "634345e6e726174fe11456be9b5b417451b68f9e3deb1979883fe788fef13664",
+          "git_commit": "6d33e589c90b4f04d31dd646caad6a730d8e5527"
+        }
+      ]
+    },
+    "scripts/freeze_nyu_calibration.py": {
+      "portable_sha256": "e23815ce3b2eee8d1ec201a30ccbbcce57d094f7f0508bf2de1d0e6fabff7598",
+      "historical_versions": [
+        {
+          "sha256": "b2c8d28bc05b5cf4f06cd7b88d872b4529c0e6477f2453fe09e44e8dcb2f15e7",
+          "git_commit": "6d33e589c90b4f04d31dd646caad6a730d8e5527"
+        }
+      ]
+    },
+    "scripts/evaluate_nyu_calibration.py": {
+      "portable_sha256": "692f209582e06fdf238beffd4ba8cd6ca76e3dffd3eb0eb8c70c33f85c4d566f",
+      "historical_versions": [
+        {
+          "sha256": "7e55309a02253f3bfc3d63b9dafeeb8ca647cecba57c02114f0b8a1fa5f401e5",
+          "git_commit": "6d33e589c90b4f04d31dd646caad6a730d8e5527"
+        }
+      ]
+    },
+    "scripts/plot_nyu_calibration_cases.py": {
+      "portable_sha256": "038dccac28e86bd7bf8ff5eefc395918c92b48579276b7e6fd67cd3af759f667",
+      "historical_versions": [
+        {
+          "sha256": "1b2fcdc8f3c1929fefd20d9d299e75091bdcf374e41ad75d1c368110fa94122a",
+          "git_commit": "6d33e589c90b4f04d31dd646caad6a730d8e5527"
+        }
+      ]
+    },
+    "scripts/render_nyu_background_blur.py": {
+      "portable_sha256": "bcab101fa9925ffa7380c95afee54cb8776d5cce25c967bd240019991ebcdb7b",
+      "historical_versions": [
+        {
+          "sha256": "7687c7ff14877a83975515e6088f74a5b35e2e2fab857cae82567b92c0a1d53e",
+          "git_commit": "6d33e589c90b4f04d31dd646caad6a730d8e5527"
+        }
+      ]
+    }
+  }
+}

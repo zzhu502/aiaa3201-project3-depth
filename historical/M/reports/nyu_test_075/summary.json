@@ -1,0 +1,120 @@
+{
+  "images": 654,
+  "scenes": 215,
+  "strength": 0.75,
+  "architecture": "mlp_field",
+  "model_sha256": "ca664747c927fd6f9a743cdf01e6fb10ba8ccb2061e90022898f3017c603dd45",
+  "methods": {
+    "raw": {
+      "abs_rel": 0.11453214875765572,
+      "rmse_m": 0.3988269161002995,
+      "delta1": 0.8922542902675995
+    },
+    "global_B": {
+      "abs_rel": 0.10146341817268163,
+      "rmse_m": 0.39414694778518133,
+      "delta1": 0.8975299554718744
+    },
+    "camera_scale": {
+      "abs_rel": 0.09435255480986864,
+      "rmse_m": 0.37118354387910085,
+      "delta1": 0.9248727969242571
+    },
+    "spatial_residual": {
+      "abs_rel": 0.08606339274538768,
+      "rmse_m": 0.34734384708419397,
+      "delta1": 0.9363990133461314
+    }
+  },
+  "spatial_vs_references": {
+    "raw": {
+      "mean_difference": {
+        "abs_rel": -0.028468756012268153,
+        "rmse_m": -0.05148306901610601,
+        "delta1": 0.044144723078532316
+      },
+      "absrel_relative_reduction": 0.2485656326286743,
+      "all_three_improve": true,
+      "scene_bootstrap_95pct": {
+        "abs_rel": [
+          -0.033126093102468515,
+          -0.02369322256361436
+        ],
+        "rmse_m": [
+          -0.06401564658703447,
+          -0.0389128768384309
+        ],
+        "delta1": [
+          0.03247498824273628,
+          0.05669825989412253
+        ]
+      },
+      "absrel_improved_worse_tied": [
+        467,
+        187,
+        0
+      ]
+    },
+    "global_B": {
+      "mean_difference": {
+        "abs_rel": -0.01540002542729403,
+        "rmse_m": -0.04680310070098806,
+        "delta1": 0.03886905787425877
+      },
+      "absrel_relative_reduction": 0.15177909146609428,
+      "all_three_improve": true,
+      "scene_bootstrap_95pct": {
+        "abs_rel": [
+          -0.01931482345809995,
+          -0.011635890246418316
+        ],
+        "rmse_m": [
+          -0.06043118590941328,
+          -0.03433393651427083
+        ],
+        "delta1": [
+          0.025309180577529726,
+          0.054278517262475574
+        ]
+      },
+      "absrel_improved_worse_tied": [
+        434,
+        220,
+        0
+      ]
+    },
+    "camera_scale": {
+      "mean_difference": {
+        "abs_rel": -0.00828916206448108,
+        "rmse_m": -0.023839696794907213,
+        "delta1": 0.011526216421874772
+      },
+      "absrel_relative_reduction": 0.0878530748974916,
+      "all_three_improve": true,
+      "scene_bootstrap_95pct": {
+        "abs_rel": [
+          -0.010614629365438477,
+          -0.006013467078055494
+        ],
+        "rmse_m": [
+          -0.030323275618097167,
+          -0.01766341352262863
+        ],
+        "delta1": [
+          0.0074761724477554,
+          0.015958747117933658
+        ]
+      },
+      "absrel_improved_worse_tied": [
+        415,
+        239,
+        0
+      ]
+    }
+  },
+  "scope": "One supplementary evaluation on the previously used official NYU split.",
+  "test_predictions_locked_before_gt": true,
+  "test_fit_or_alignment": false,
+  "prior_alpha_one_test_used_before_selection": true,
+  "controls_equal_all_654_images": true
+}

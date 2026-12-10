@@ -1,0 +1,7 @@
+{
+  "status": "complete",
+  "artifacts_sha256": {
+    "per_image.csv": "f63344a29c52392a3edd5ff75282a0138642772987f3fc5b0b406d8a300ecde2",
+    "summary.json": "525691822b4fb3e17e04455e14473e16a881db571117edbf0966c791d103250d"
+  }
+}

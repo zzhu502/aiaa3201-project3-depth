@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "completed_utc": "2026-11-15T16:24:10.202739+00:00",
+  "artifacts_sha256": {
+    "boundary_by_image.csv": "c5165ed37f984337e771f530d4532319a21015b933cefa2313209bd09028a8ea",
+    "folds.json": "b97c33b6468631de79dad7d9f8f67043e125d920fbdd3a70289dc5cc021ae1f2",
+    "per_image_metrics.csv": "fb04eb161e7546d0312502ad6ddf4906fa2369d591da9dcd420b1787f762e5a9",
+    "protocol.json": "4abf7517e62f983887b1c0f6ecdba0b3a5cdba0a2483dfe1bd6ac37fd151f8ee",
+    "summary.json": "07212e219fd7bd687685375684257a9b2d7e8b99df671b2045ba14e5729c7533"
+  }
+}

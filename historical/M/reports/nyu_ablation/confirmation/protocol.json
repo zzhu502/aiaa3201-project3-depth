@@ -1,0 +1,7 @@
+{
+  "recorded_utc": "2026-11-15T16:27:28.637149+00:00",
+  "scope": "795 development images; second paired seed, no reselection",
+  "rule": "Confirm 0.75 by the predeclared mean and tail margins versus seed-two strength 1.0, and three means plus 10% AbsRel versus B.",
+  "release_scope": "Development-only candidate built from the verified full-fit head and camera scale; change strength only.",
+  "source_sha256": "cc625cb524bc3a89c85d4665f56f7516b42fc3120fc3a46c8a1cd029f7fc4381"
+}

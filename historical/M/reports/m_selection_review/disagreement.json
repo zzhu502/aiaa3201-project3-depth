@@ -1,0 +1,83 @@
+{
+  "images": 683,
+  "scenes": 219,
+  "diagnosis": "First derivative of mean AbsRel along attenuation toward subfit median, local field held fixed. No new candidate scoring.",
+  "control": "Constant fraction of the image-wide correction in each of 25 fold and input-magnitude groups, matched in absolute log-depth movement.",
+  "source_hashes": {
+    "0": "4181fb3f6362cd2c8483992954bb2d78b5e02da42e5ee6ba3b98d709d8e811af",
+    "1": "b36a77509e99b1b3eaba163034ee5bed7b5cbb12483bbb4fc6bf9bb9948cc981",
+    "2": "a4d320fd5b6e1ad82fdb8d3de1a85f293aa0a7e2c223007aafadd1d0f61c9fd7",
+    "3": "8229f27cace2644c507a06aafcaaba4c8f219afbc770b7bdadb9e4f906adcf65",
+    "4": "ef64f163f592b2666976cb67fc7dd8821b9fd6e149e7df4b98b302a8440fd399",
+    "01": "cecd6a862cee316100f78a668c86af91e2fd0b15d6993f577f6b7b55f61c15ae",
+    "02": "a5f16d3676126c825901bd92d728de85d94b711d2a4e718fe42a54aa69344d7b",
+    "03": "907aaffbf03972cd836fbb7b96336bc239eb36c062e859c7ed3cc1d24018527f",
+    "04": "a1ef1bbfcd36a96061dd2446a77041209ee5474c371eb5b38d6a700bc4972679",
+    "12": "ed02883facbbf0c739c61447c3ecf7e0f25d923953863098485e849863f9bb55",
+    "13": "fdedddca9f54054186b9cbcb6d58a44c551016b207b7978dc297875381a66d0f",
+    "14": "165e9e157f149f31f9d0956465942e8b2247ef1da48e84aef771b39c3e5869f1",
+    "23": "5775810cfb19fb983f98546fbc91b8c21db9187ddad07bd582fcd53f3e1d85d5",
+    "24": "0b9dffdc11df6d5cf8374cae323281eb096f3ac6c30dd00b52f5f5fc501b0248",
+    "34": "fce2c820036189d783361f46fe1141825e37f9da69181bf7e5073a4dc7650746"
+  },
+  "inputs": "1fe184c194c0e27961326378db50aab8cd090409663851857ce4ee5f8ff00ed2",
+  "audit_source": "412f5cb0a339f77d6ad78cb0c5f79ee5466cc881f46dccdbae5f12c88e670ad9",
+  "max_amount_mismatch": 5.551115123125783e-17,
+  "affected": 384,
+  "mean_abs_log_change": 0.0035607541167671924,
+  "directional": {
+    "images": 683,
+    "scenes": 219,
+    "mean": -0.00019105345350514373,
+    "ci95": [
+      -0.0005703124731328432,
+      0.00020071137134593757
+    ]
+  },
+  "control_directional": {
+    "images": 683,
+    "scenes": 219,
+    "mean": 9.601121519946999e-05,
+    "ci95": [
+      -0.00013416281669826534,
+      0.00032375722489517896
+    ]
+  },
+  "versus_control": {
+    "images": 683,
+    "scenes": 219,
+    "mean": -0.0002870646687046138,
+    "ci95": [
+      -0.0005560614162015392,
+      -9.601207213156776e-06
+    ]
+  },
+  "tail_versus_control": {
+    "images": 69,
+    "scenes": 57,
+    "mean": -0.0009042896486057694,
+    "ci95": [
+      -0.0023166389135797507,
+      0.000382656846393274
+    ]
+  },
+  "tail_standalone": {
+    "images": 69,
+    "scenes": 57,
+    "mean": -0.005114840628833885,
+    "ci95": [
+      -0.006547356798731149,
+      -0.0037384799841579225
+    ]
+  },
+  "fold_directional": [
+    -0.0006175648413826315,
+    -0.000492986186582841,
+    -0.0003549040910923138,
+    3.440715390373062e-05,
+    -1.3045829955490902e-05
+  ],
+  "mean_signal": true,
+  "tail_signal": false,
+  "per_image_sha256": "32ce9ab0610a534648287d0d1b1f5d580592b69cf18d72408ccdccf56ad00477"
+}

@@ -1,0 +1,98 @@
+{
+  "started_utc": "2026-11-15T18:00:18.264584+00:00",
+  "scope": "One supplementary evaluation of the frozen alpha-0.75 candidate on the previously used official NYU split.",
+  "historical_use": "Alpha 1.0 was evaluated and diagnosed on this split before alpha 0.75 was chosen using development folds.",
+  "candidate_sealed_utc": "2026-11-15T16:28:09.476695+00:00",
+  "architecture": "mlp_field",
+  "strength": 0.75,
+  "methods": [
+    "raw",
+    "global_B",
+    "camera_scale",
+    "spatial_residual"
+  ],
+  "frozen_model_sha256": "ca664747c927fd6f9a743cdf01e6fb10ba8ccb2061e90022898f3017c603dd45",
+  "camera": {
+    "parameters": [
+      -0.05029415228893977,
+      -0.1866172736237921
+    ],
+    "loss": 0.09858118997401245,
+    "attempts": [
+      {
+        "loss": 0.09858118997409268,
+        "success": true,
+        "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH"
+      },
+      {
+        "loss": 0.0985811899740373,
+        "success": true,
+        "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH"
+      },
+      {
+        "loss": 0.09858118997401245,
+        "success": true,
+        "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH"
+      }
+    ],
+    "mean_focal": -0.03664776991929519
+  },
+  "global_B_scale": 0.9428609556447466,
+  "weight_sha256": "f58afe0d16f2d8d7d3e6d3925ae6e78e31378a831eb07df58b39c1d615a5b115",
+  "prediction_hw": [
+    480,
+    640
+  ],
+  "crop_yx": [
+    [
+      45,
+      471
+    ],
+    [
+      41,
+      601
+    ]
+  ],
+  "gt_range_exclusive_m": [
+    0.001,
+    10.0
+  ],
+  "clip_range_m": [
+    0.001,
+    10.0
+  ],
+  "delta1_strict_threshold": 1.25,
+  "aggregation": "654 equal-weight per-image results",
+  "input": "RGB-only; filled depths are accessed at scoring after verification",
+  "fit_or_alignment": false,
+  "preflight": {
+    "dev_images_bitwise_reproduced": [
+      2,
+      682,
+      1439
+    ],
+    "strict_cuda_determinism": false,
+    "cuDNN_and_TF32": "pinned baseline runtime"
+  },
+  "source_sha256": {
+    "instruction&requirement/Project_3__Monocular_Metric_Depth_Estimation_and_Video_Consistency.pdf": "ea65076917e87febb0c3c67773b9fc6edf304e2821a74266a03f22ef33abc226",
+    "data/raw/nyuv2/splits.mat": "6e081404491a8bfba2f066beaa9713ef6046f9007aa5f799f2a350506a580cee",
+    "outputs/nyu/unidepth_v2_vits14/spatial_residual_independent_20261115/final_frozen/model.json": "d5ea4becf50c8bd4ccfb1fe1a2672f6accf8504b493f1254ed0b13205537e0a1",
+    "outputs/nyu/unidepth_v2_vits14/spatial_residual_independent_20261115/adjustment_20261116/candidate_development_only/completion.json": "dd5a115d757dd05bd21004c379ef9407fc9fdbf4a780c327a7971ab2b754f289",
+    "outputs/nyu/unidepth_v2_vits14/spatial_residual_independent_20261115/adjustment_20261116/candidate_development_only/model.json": "ca664747c927fd6f9a743cdf01e6fb10ba8ccb2061e90022898f3017c603dd45",
+    "outputs/nyu/unidepth_v2_vits14/spatial_residual_independent_20261115/adjustment_20261116/candidate_development_only/spatial_weights.npz": "f58afe0d16f2d8d7d3e6d3925ae6e78e31378a831eb07df58b39c1d615a5b115",
+    "outputs/nyu/unidepth_v2_vits14/spatial_residual_independent_20261115/adjustment_20261116/development/summary.json": "07212e219fd7bd687685375684257a9b2d7e8b99df671b2045ba14e5729c7533",
+    "outputs/nyu/unidepth_v2_vits14/spatial_residual_independent_20261115/adjustment_20261116/confirmation/summary.json": "8e94e071eb34b88b0f48d5c5b1ef25977461f6af539abeed6c17f26448f09adf",
+    "outputs/nyu/unidepth_v2_vits14/spatial_residual_independent_20261115/adjustment_20261116/confirmation/candidate_inference_readback.json": "9b5c6d3ef264bd947aa681a495a1f6c4beefbdfdf775f06d34925198ef167352",
+    "outputs/nyu/unidepth_v2_vits14/calibration_final/frozen_scale.json": "573826c09719e54e84078c5d12ad909a1de46da6b41c7ce9dc04b60d2a48b47d",
+    "scripts/project3_final/evaluate.py": "94d7465c925e00fc29fead33e43c1b2f2d0600dcb976f796e828d1f0d71b2c81",
+    "scripts/evaluate_nyu_spatial_residual_independent.py": "2cba94291f985e6fab022c82b09ebd5fcb53b9f705d9cf356631c27687259278",
+    "scripts/nyu_metrics.py": "dd8b464bdea1c0ddf0616244abd3019ee04aca7d4193b55b45b6f8277ac8e906",
+    "scripts/nyu_data.py": "64654114750278bf7744dfd290308a11e6a80dcf42982f57c06ead9be439a1a0"
+  },
+  "preflight_three_levels": [
+    "Verified V3 original, candidate seal, development decision, checkpoint, weights and RGB readback.",
+    "Model and all controls fixed; predictions hashed and compared before labels. Prior test use is disclosed.",
+    "No performance claims are made before scoring. All changes were chosen on development images."
+  ]
+}

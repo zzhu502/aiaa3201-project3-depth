@@ -1,0 +1,85 @@
+{
+  "recorded_utc": "2026-11-15T16:20:55.380145+00:00",
+  "scope": "795 official NYU development images only",
+  "classification": "Custom lightweight Part 3; global B is the strict scalar reference",
+  "source_sha256": {
+    "instruction&requirement/Project_3__Monocular_Metric_Depth_Estimation_and_Video_Consistency.pdf": "ea65076917e87febb0c3c67773b9fc6edf304e2821a74266a03f22ef33abc226",
+    "data/raw/nyuv2/splits.mat": "6e081404491a8bfba2f066beaa9713ef6046f9007aa5f799f2a350506a580cee",
+    "scripts/spatial_residual_adjustment/run_development.py": "d515b169a4fd89fb04ed6d7814d04331e8b2c6379c6a6bc1ac3292d78a4a1895",
+    "scripts/run_nyu_spatial_residual_independent.py": "0adb099efd1e00c1502565bed533508b5238ee583e71db06a92014aefd3e2f7c",
+    "scripts/nyu_metrics.py": "dd8b464bdea1c0ddf0616244abd3019ee04aca7d4193b55b45b6f8277ac8e906",
+    "outputs/nyu/unidepth_v2_vits14/spatial_residual_independent_20261115/development_features/completion.json": "d490ee25c174e98938e65520c266f67af67c83d41431e22af8990d83cee9c4cd",
+    "outputs/nyu/unidepth_v2_vits14/spatial_residual_independent_20261115/final_frozen/completion.json": "3176e1250136e5d8c11d0261a8963cdf702c2e978c2b75c8089e271b9304ab55",
+    "outputs/nyu/unidepth_v2_vits14/spatial_residual_independent_20261115/final_frozen/development_per_image.csv": "8f8d89b55f32dacec7db890ce736e7e2327f491b1d6147ab674e2dc3f7f35d8b",
+    "outputs/nyu/unidepth_v2_vits14/spatial_residual_independent_20261115/review_diagnostics/three_level_review.json": "ce7dfd83cc05b6c94f61dbd70c68dec2a5da05251fcb7c7138907294d10ce971",
+    "outputs/nyu/unidepth_v2_vits14/camera_depth_independent_20261115_nested/features.npz": "df01fe5726feb48d50cba951fba3520cb07f5f4f35c6ed99c333ea06de781454",
+    "outputs/nyu/unidepth_v2_vits14/camera_depth_independent_20261115_nested/inner_folds.json": "f455e4a7b80e68ca120981366d6c26da0a9ffa89ae78bafc7486f4c2aba55857",
+    "outputs/nyu/unidepth_v2_vits14/camera_depth_independent_20261115_nested/outer_folds.json": "40292bcbb8839aaabf4713aebfdb46ca352a9521e702109088e1a73a67e95a19"
+  },
+  "selection": {
+    "minimum_relative_AbsRel_gain_vs_B": 0.1,
+    "require_all_three_means_better_than_B": true,
+    "max_mean_loss_vs_current_in_metric_order": [
+      0.0005,
+      0.002,
+      0.001
+    ],
+    "tail_definition": "Mean of the largest ceil(795*0.10) per-image AbsRel increases versus camera",
+    "minimum_tail_reduction_vs_current": 0.002,
+    "paired_second_seed_checks": "Same mean margins and secondary-vs-B checks for B-MLP and linear",
+    "ranking": "Among eligible candidates, lowest image-average AbsRel",
+    "fallback": "Retain the original frozen result. Eligible candidates remain development evidence."
+  },
+  "ablation_methods": [
+    "global_B",
+    "camera",
+    "camera_mlp_100",
+    "camera_mlp_050",
+    "camera_mlp_075",
+    "nested_gate",
+    "B_mlp_100",
+    "camera_linear_100",
+    "camera_mlp_resampled",
+    "camera_mlp_guided",
+    "camera_mlp_seed2",
+    "B_mlp_seed2",
+    "camera_linear_seed2"
+  ],
+  "seed_offsets": [
+    23,
+    29
+  ],
+  "gate": {
+    "actions_in_tie_order": [
+      "global_B",
+      "camera",
+      "camera_mlp_050",
+      "camera_mlp_075",
+      "camera_mlp_100"
+    ],
+    "features": [
+      "log_camera_over_B",
+      "mean_log_depth",
+      "mean_log_confidence",
+      "field_mean",
+      "field_std"
+    ],
+    "ridge": 0.05,
+    "inner_cost": "AbsRel + 0.75*max(AbsRel-AbsRel_camera-0.01,0)",
+    "switch_margin": 0.001,
+    "outer_input": "RGB-derived only",
+    "fit": "Three inner OOF predictions from each outer-fit scene subset; fit standardized ridge on cost differences versus full MLP; retain full unless predicted saving exceeds margin"
+  },
+  "resampling": "2048 uniform valid pixels without replacement per image and epoch; same optimizer and image order; seed offset 30000 for pixel RNG",
+  "guide": {
+    "sigma_log_m": 0.15,
+    "neighborhood": "four original bilinear neighbors",
+    "use": "replace interpolation of the correction field inside the evaluation crop",
+    "diagnostic": "same two-pixel GT edge band, split by measured rawDepths support"
+  },
+  "pre_run_review": {
+    "facts_and_sources": "V3, prior review, development manifest and verified historical fold artifacts",
+    "experimental_logic": "Matched outer partitions, one change per ablation, inner OOF-only gate targets, per-image course means",
+    "unverified_claims": "Ablations are hypotheses; thresholds are project decisions. No new test or cross-domain inference."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "paths_relative_to": "project_root",
+  "model_class": "UniDepthV2",
+  "model_variant": "ViT-S",
+  "source_code": {
+    "repository": "https://github.com/lpiccinelli-eth/UniDepth",
+    "commit": "8d8cfe4c7ee15297099983607febf0d4f32eb3d6",
+    "local_directory": "third_party/UniDepth"
+  },
+  "checkpoint": {
+    "repository": "https://huggingface.co/lpiccinelli/unidepth-v2-vits14",
+    "repo_id": "lpiccinelli/unidepth-v2-vits14",
+    "revision": "038c238f06c87b6c2f5b3749fd51fbf442b1f218",
+    "local_directory": "third_party/UniDepth/checkpoints/unidepth-v2-vits14",
+    "weight_format": "safetensors",
+    "files": [
+      {
+        "name": "config.json",
+        "url": "https://huggingface.co/lpiccinelli/unidepth-v2-vits14/resolve/038c238f06c87b6c2f5b3749fd51fbf442b1f218/config.json",
+        "bytes": 3483,
+        "git_blob_id": "e139dd7a9b34dda8867d287fbbae55749ea9e15d",
+        "sha256": "ecc1f898690debe387d10329cca5d9d66a0a447ce83c3a2a7ae3673c7ce43cfe",
+        "verification": "size and Git blob ID matched repository metadata; local SHA256 recorded"
+      },
+      {
+        "name": "model.safetensors",
+        "url": "https://huggingface.co/lpiccinelli/unidepth-v2-vits14/resolve/038c238f06c87b6c2f5b3749fd51fbf442b1f218/model.safetensors",
+        "bytes": 136777580,
+        "sha256": "93705cb3295dd7476b44911b8a55f5215bf74e8d5eccd27cecdb1b338270a648",
+        "verification": "size and SHA256 matched repository metadata"
+      }
+    ]
+  },
+  "validation_status": {
+    "file_integrity": "passed",
+    "configuration_source_static_review": "no blocking mismatch found",
+    "model_import": "not_performed",
+    "weight_loading": "not_performed",
+    "inference": "not_performed"
+  }
+}

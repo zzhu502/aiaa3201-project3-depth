@@ -1,0 +1,55 @@
+{
+  "device": "NVIDIA GeForce RTX 4060 Ti",
+  "processing": "Frozen UniDepthV2 ViT-S RGB 490x644 internal input, official FP16 autocast. FP16 feature grid, FP32 residual head and interpolation, FP64 depth correction.",
+  "development_matched_benchmark": {
+    "images": [
+      2,
+      67,
+      112,
+      161,
+      235,
+      273,
+      337,
+      382,
+      435,
+      490,
+      547,
+      621,
+      681,
+      745,
+      817,
+      879,
+      915,
+      968,
+      1024,
+      1068,
+      1160,
+      1240,
+      1318,
+      1372
+    ],
+    "measurements": {
+      "raw": {
+        "mean_ms": 24.563343583333378,
+        "median_ms": 24.458668499999447,
+        "p95_ms": 25.17473874999956,
+        "peak_allocated_mib": 443.83251953125
+      },
+      "spatial_residual": {
+        "mean_ms": 28.457095208333172,
+        "median_ms": 28.572532000000095,
+        "p95_ms": 29.50748145000004,
+        "peak_allocated_mib": 444.2255859375
+      }
+    },
+    "scope": "One RGB-to-depth call, batch 1, with CUDA synchronization and implemented transfers. Excludes HDF5 reading, output writing, and scoring."
+  },
+  "test_spatial_pipeline": {
+    "images": 654,
+    "mean_ms": 28.85736885168207,
+    "median_ms": 28.40026949999963,
+    "p95_ms": 30.73075299999744,
+    "peak_allocated_mib": 444.2255859375,
+    "peak_reserved_mib": 564.0
+  }
+}

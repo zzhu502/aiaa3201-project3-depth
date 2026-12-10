@@ -1,0 +1,15 @@
+{
+  "1_source_facts": {
+    "passed": true,
+    "checks": "V3 and source seals, 795 images, old controls, seed-two replay, one score per image/method."
+  },
+  "2_logic": {
+    "passed": true,
+    "checks": "Verified zero scene overlap and full fold coverage; recomputed ranking and all gate choices from sealed validation data. Confirmed strength-only candidate against matched second seed."
+  },
+  "3_unverified_information": {
+    "passed": true,
+    "checks": "No new 654 scores. Candidate was selected on the development sample. Paired intervals are descriptive and the two seeds do not establish training variability."
+  },
+  "decision": "freeze development candidate"
+}

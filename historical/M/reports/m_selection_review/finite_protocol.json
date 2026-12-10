@@ -1,0 +1,16 @@
+{
+  "question": "Can held-fit disagreement reduce the upper image-wise AbsRel regret versus strict B while preserving M's average accuracy, on the already explored 683 development images?",
+  "scope": "One retrospective finite intervention on existing out-of-fold outputs. No training, no coefficient sweep, no reading holdout or official image-level outcomes in this check.",
+  "intervention": "Multiply M by exp(global_shift) from disagreement_per_image.csv. Keep camera reference and the centered spatial field. Four component fits exclude the image's outer scene fold and one additional fitting fold each.",
+  "amount_control": "Multiply M by exp(matched_shift). Match total absolute log-depth change for each outer fold and quintile of original global correction magnitude. Also report realized meter differences.",
+  "primary_tail": "Mean of the largest ceil(0.10*n) image-wise AbsRel differences versus strict B. Re-rank separately for each method and on every scene-bootstrap replicate.",
+  "primary_mean": "Image-equal clipped course AbsRel.",
+  "bootstrap": {"unit": "paired complete scenes with replacement", "replicates": 3000, "seed": 1511, "interval": "two-sided percentile 95%, conditional on held predictions and fixed controls"},
+  "all_required_for_further_work": {
+    "tail_vs_M": {"mean_at_most": -0.002, "upper_CI_strictly_below": 0},
+    "absrel_vs_M": {"upper_CI_at_most": 0.0005},
+    "absrel_vs_amount_control": {"upper_CI_strictly_below": 0}
+  },
+  "stop": "If any of the three checks fails, close this optimization, freeze the current M manuscript, and do not change the scores, fraction, control, bins, thresholds or datasets to rescue it. If all pass, propose exactly one confirmation of this same rule on the reserved scenes with full inference timing; no automatic official rerun.",
+  "rationale": "0.002 is the project's earlier minimum for a meaningful tail change (here anchored to B). 0.0005 is the team's prospective maximum mean cost in this diagnostic. Neither is a course requirement. This is retrospective research on 683 reused images."
+}

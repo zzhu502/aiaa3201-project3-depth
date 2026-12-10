@@ -1,0 +1,8 @@
+{
+  "status": "frozen_development_candidate",
+  "replaces_existing_test_model": false,
+  "artifacts_sha256": {
+    "model.json": "ca664747c927fd6f9a743cdf01e6fb10ba8ccb2061e90022898f3017c603dd45",
+    "spatial_weights.npz": "f58afe0d16f2d8d7d3e6d3925ae6e78e31378a831eb07df58b39c1d615a5b115"
+  }
+}
