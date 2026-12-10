@@ -129,12 +129,18 @@ python -m scripts.explorations.run F --image examples/input.png --depth runs/nat
 
 ## Recomputing the reported comparisons
 
-The commands above run the exploration methods on supplied predictions. For the published numbers, extract the companion Canvas archive (depth_results.zip) and open START_HERE.html. The following paths are relative to that archive.
+To reproduce Figure 4 and both panels of Table 4 on CPU, put the companion Canvas file `depth_results.zip` in the repository root and run the command below. The only extra Python packages are NumPy and Matplotlib. The reference rendering used Python 3.10, NumPy 1.24.0 and Matplotlib 3.7.5.
+
+~~~bash
+python -m scripts.part3.figure4_table4 --results depth_results.zip --output runs/figure4-table4
+~~~
+
+`--results` also accepts the extracted archive directory. Choose a new output directory. It will contain `figure4.pdf` and `table4.md`. Open `START_HERE.html` in the extracted results for links to the individual records. The paths below are relative to the archive root.
 
 | Report | Records and computation |
 |---|---|
-| Figure 4 | part3/application/figure4_data.json gives the plotting values and source hashes. Panel (a) uses an earlier 24-image test timing panel alongside accuracy over 654 images. Panel (c) uses three native-grid builds timed on development images. Build 1 and Table 2 use the same plan. Panel (b) reports only the measured total for D0 and N0. The standalone LaTeX source includes the CPU plotting script. |
-| Table 4 | Under part3/application/scipy/, group blur_timing.csv by session and method. Take P50 and P95 over five rounds of the same 24 images. The separately measured CPU renderer column comes from offclock_cpu_blur_ms in blur_stats.json. For fidelity, average each column of blur_quality.csv over the 604 development images. The saved confidence intervals resample the 185 scenes. |
+| Figure 4 | Under `part3/application/`, panels (a) and (b) use the archived measurements in `official_reuse.json` and `depth_stats.json`. Panel (a) combines an earlier 24-image test timing panel with accuracy on 654 images. N0 and D0 in panel (b) use measured total increments. Panel (c) uses 120 development timings per build plus its memory reading and original `center_build.json` receipt under `builds/{1,2,3}/`. The command checks the three plan identities, the shared ONNX digest and every plotted value against `figure4_data.json`. The plan hash in `freeze.json` identifies build 1 as the engine used in the reported application. A fresh export writes its own `build.json`. |
+| Table 4 | Under `part3/application/scipy/`, `blur_timing.csv` supplies the rotated and isolated end-to-end timings. The separate CPU renderer P50 values come from the original session records in `sessions/`. Those records retain session medians for this column. The command averages the per-image values in `blur_quality.csv` and recomputes the 95% intervals by resampling all images of each selected scene, with the original seed and 2,000 draws over 185 scenes. |
 | Figure 7 | Run python -m scripts.part3.aggregate on CPU with the public evidence. The D0 + SciPy uninstrumented medians in the two rotated sessions were 37.66 and 29.28 ms. Pooling the calls gives 36.21 ms. The stacked bars use means from separately instrumented calls. |
 | Table 5, A and D | Average DAV2, A and D separately over the 69 rows of explorations/video_pairs.csv. Compute the percentage decrease from DAV2. Fusion and scoring share Farnebäck flow and forward–backward matching. The clip has no reference depth. |
 | Table 5, B and M | In Canvas, explorations/B_scale.json records B's frozen multiplier. The M row uses the 795-image development folds. The package also preserves M's later evaluation on the previously inspected 654-image test split. Run `python historical/M/scores.py` here to check both sets of paired means and the frozen head. [M training and evaluation](historical/M) |
